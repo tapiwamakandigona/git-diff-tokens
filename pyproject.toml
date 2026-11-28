@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "git-diff-tokens"
+version = "1.0.0"
+description = "Zero-dependency CLI & GitHub Action to estimate LLM token counts and context-window usage for git diffs and pull requests."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Tapiwa Makandigona"}]
+keywords = ["git", "llm", "tokens", "claude-code", "code-review", "github-actions", "ai-agents"]
+
+[project.scripts]
+git-diff-tokens = "git_diff_tokens:main"
+
+[project.urls]
+Homepage = "https://github.com/tapiwamakandigona/git-diff-tokens"
+Repository = "https://github.com/tapiwamakandigona/git-diff-tokens"

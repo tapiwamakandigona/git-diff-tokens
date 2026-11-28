@@ -1,0 +1,36 @@
+name: "Git Diff Tokens"
+description: "Estimate LLM token counts and context-window usage for Pull Request diffs in CI."
+author: "Tapiwa Makandigona"
+branding:
+  icon: "bar-chart-2"
+  color: "blue"
+
+inputs:
+  base:
+    description: "Base git ref (defaults to PR base branch or HEAD~1)"
+    required: false
+    default: ""
+  max-tokens:
+    description: "Optional maximum token budget for the diff (fails CI if exceeded)"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run git-diff-tokens
+      shell: bash
+      run: |
+        BASE_REF="${{ inputs.base }}"
+        if [ -z "$BASE_REF" ]; then
+          if [ -n "${{ github.base_ref }}" ]; then
+            BASE_REF="origin/${{ github.base_ref }}"
+          else
+            BASE_REF="HEAD~1"
+          fi
+        fi
+        ARGS=(--base "$BASE_REF" --github-summary)
+        if [ -n "${{ inputs.max-tokens }}" ]; then
+          ARGS+=(--max-tokens "${{ inputs.max-tokens }}")
+        fi
+        python3 "${{ github.action_path }}/git_diff_tokens.py" "${ARGS[@]}"
